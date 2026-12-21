@@ -13,7 +13,7 @@ export function safeReturnPath(value: unknown, fallback = '/app'): string {
     }
     if (/[\\\u0000-\u001f\u007f]/.test(decoded) || decoded.startsWith('//')) return fallback;
     const url = new URL(decoded, LOCAL_ORIGIN);
-    if (url.origin !== LOCAL_ORIGIN || /^(?:\/auth|\/acceso|\/signin-with-chatgpt|\/signout-with-chatgpt|\/callback)(?:\/|$)/.test(url.pathname)) return fallback;
+    if (url.origin !== LOCAL_ORIGIN || /^(?:\/auth|\/acceso|\/callback)(?:\/|$)/.test(url.pathname)) return fallback;
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
     return fallback;
