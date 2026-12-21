@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/nandres/cotiza/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nandres/cotiza/actions/workflows/ci.yml)
 
-Presupuestos para quien trabaja por su cuenta. Arma el presupuesto con tus servicios y precios, compartilo por WhatsApp o en PDF y mirá si el cliente lo aceptó o pidió cambios.
+Presupuestos para quien trabaja por su cuenta. Armá el presupuesto con tus servicios y precios, compartilo por WhatsApp o en PDF y mirá si el cliente lo aceptó o pidió cambios.
 
 **En línea:** https://cotiza-nine.vercel.app
 
