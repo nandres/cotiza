@@ -63,12 +63,14 @@ async function listWorkspace(db: Database, actor: Actor): Promise<WorkspaceData>
     db.prepare('SELECT * FROM clients WHERE owner_id = ? ORDER BY lower(name), name').bind(actor.userId),
     db.prepare('SELECT * FROM services WHERE owner_id = ? ORDER BY lower(name), name').bind(actor.userId),
     db.prepare('SELECT * FROM quotes WHERE owner_id = ? AND deleted = 0 ORDER BY created_at DESC').bind(actor.userId),
-    db.prepare('SELECT COUNT(*) AS count FROM quotes WHERE owner_id = ? AND created_month = ?').bind(actor.userId, currentMonth()),
+    db.prepare('SELECT COUNT(*) FILTER (WHERE created_month = ?) AS count, COUNT(*) AS total FROM quotes WHERE owner_id = ?').bind(currentMonth(), actor.userId),
   ]);
   return { user: { name: actor.displayName, email: actor.email }, profile,
     clients: (result[0].results as Row[]).map(r => objectFromRow<Client>(r)),
     services: (result[1].results as Row[]).map(r => objectFromRow<Service>(r)),
     quotes: (result[2].results as Row[]).map(quoteFromRow),
+    // Los archivados no se muestran, pero conservan su moneda original.
+    currencyLocked: result[1].results.length > 0 || Number((result[3].results[0] as Row).total) > 0,
     usage: { used: Number((result[3].results[0] as Row).count), limit: FREE_LIMIT, month: currentMonth(), plan: 'free' },
     billing: { enabled: false, monthlyPrice: 4.99, annualPrice: 49.90 },
   };

@@ -54,4 +54,6 @@ npm test
 npm run build
 ```
 
-Hecho por **Marcos Arellano** · [marcos-arellano.vercel.app](https://marcos-arellano.vercel.app)
+Las pruebas usan PostgreSQL en memoria (PGlite) y no requieren credenciales. Incluyen el cálculo de importes, el límite mensual, los presupuestos archivados, la separación de datos entre cuentas y las rutas de autenticación.
+
+Hecho por **Marcos Arellano** · [marcosarellano.vercel.app](https://marcosarellano.vercel.app)

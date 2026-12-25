@@ -23,6 +23,7 @@ export interface Quote extends QuoteInput {
 }
 export interface Usage { used: number; limit: number; month: string; plan: 'free' | 'professional'; }
 export interface WorkspaceData {
+  currencyLocked: boolean;
   user: { name: string; email: string }; profile: BusinessProfile;
   clients: Client[]; services: Service[]; quotes: Quote[]; usage: Usage;
   billing: { enabled: boolean; monthlyPrice: number; annualPrice: number };
