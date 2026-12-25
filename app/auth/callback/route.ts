@@ -1,3 +1,4 @@
+import { previewEnabled } from '@/lib/preview';
 import { NextResponse } from 'next/server';
 import { createAuthClient } from '@/lib/supabase/server';
 import { safeReturnPath } from '@/lib/supabase/paths';
@@ -7,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get('code');
-  if (code && code.length <= 2048) {
+  if (!previewEnabled() && code && code.length <= 2048) {
     try {
       const supabase = await createAuthClient();
       const { error } = await supabase.auth.exchangeCodeForSession(code);

@@ -1,3 +1,4 @@
+import { previewEnabled } from '@/lib/preview';
 import { ArrowLeft } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import Brand, { BrandSymbol } from '@/components/Brand';
@@ -15,7 +16,8 @@ const copy = {
 };
 
 export default async function AuthPage({ mode = 'signin', next: suppliedNext, linkError }: { mode?: AuthMode; next?: string; linkError?: boolean }) {
-  const configured = authConfigured();
+  const preview = previewEnabled();
+  const configured = !preview && authConfigured();
   const next = safeReturnPath(suppliedNext);
   const user = configured ? await getUser() : null;
   if (user && (mode === 'signin' || mode === 'signup')) redirect(next);
@@ -30,11 +32,19 @@ export default async function AuthPage({ mode = 'signin', next: suppliedNext, li
         <p>Tus precios, tu marca y cada acuerdo<br/>en un solo lugar.</p>
       </aside>
       <section className="auth-card" aria-labelledby="auth-title">
-        <div className="auth-card-top"><span>{current.label}</span><span aria-hidden="true">C /</span></div>
-        {(mode === 'signin' || mode === 'signup') && <nav className="auth-tabs" aria-label="Acceso a tu cuenta"><a href={`/acceso?next=${encodeURIComponent(next)}`} aria-current={mode === 'signin' ? 'page' : undefined}>Ya tengo cuenta</a><a href={`/acceso/registro?next=${encodeURIComponent(next)}`} aria-current={mode === 'signup' ? 'page' : undefined}>Crear una cuenta</a></nav>}
-        <h1 id="auth-title">{current.title}</h1><p className="auth-description">{current.detail}</p>
-        <AuthForm mode={mode} next={next} configured={configured} linkError={linkError} invalidReset={mode === 'reset' && configured && !user}/>
-        {(mode === 'recover' || mode === 'reset') && <a className="auth-back" href="/acceso"><ArrowLeft size={14}/> Volver a iniciar sesión</a>}
+        {preview ? <>
+          <div className="auth-card-top"><span>VISTA PREVIA</span><span aria-hidden="true">C /</span></div>
+          <h1 id="auth-title">Explora<br/><span>Cotiza.</span></h1>
+          <p className="auth-description">El acceso, el registro y la recuperación de contraseñas están en pausa. Puedes probar el ejemplo sin ingresar tus datos.</p>
+          <a className="button button-primary" href="/#ejemplo">Ver ejemplo interactivo</a>
+          <a className="auth-back" href="/#recorrido">Ver recorrido</a>
+        </> : <>
+          <div className="auth-card-top"><span>{current.label}</span><span aria-hidden="true">C /</span></div>
+          {(mode === 'signin' || mode === 'signup') && <nav className="auth-tabs" aria-label="Acceso a tu cuenta"><a href={`/acceso?next=${encodeURIComponent(next)}`} aria-current={mode === 'signin' ? 'page' : undefined}>Ya tengo cuenta</a><a href={`/acceso/registro?next=${encodeURIComponent(next)}`} aria-current={mode === 'signup' ? 'page' : undefined}>Crear una cuenta</a></nav>}
+          <h1 id="auth-title">{current.title}</h1><p className="auth-description">{current.detail}</p>
+          <AuthForm mode={mode} next={next} configured={configured} linkError={linkError} invalidReset={mode === 'reset' && configured && !user}/>
+          {(mode === 'recover' || mode === 'reset') && <a className="auth-back" href="/acceso"><ArrowLeft size={14}/> Volver a iniciar sesión</a>}
+        </>}
       </section>
     </div>
     <footer className="auth-footer"><span>Hecho para quienes hacen.</span><span>© {new Date().getFullYear()} Cotiza</span></footer>

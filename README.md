@@ -35,6 +35,12 @@ Los cobros están desactivados: todas las cuentas tienen 3 presupuestos nuevos p
 - Los datos están aislados por usuario. El servidor verifica la sesión con Supabase.
 - `npm run db:migrate` aplica `migrations/` en orden, registra el SHA256 de cada archivo y rechaza cambios en los que ya se aplicaron.
 
+## Vista previa
+
+Para mostrar el ejemplo interactivo y el recorrido sin Supabase, configurá `COTIZA_PREVIEW=1` en `.env.local` o en las variables del servidor en Vercel. Reiniciá el servidor local o hacé un nuevo despliegue. El inicio se genera al compilar. Los planes se muestran como referencia, se ocultan los formularios y quedan en pausa las sesiones, la API y los enlaces a presupuestos.
+
+Para reactivar el servicio, verificá que Supabase y la base de datos estén disponibles, quitá la variable y volvé a compilar y desplegar. En desarrollo basta con reiniciar el servidor.
+
 ## Correrlo
 
 Requiere Node.js 24 y un proyecto de Supabase.

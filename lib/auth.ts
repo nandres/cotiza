@@ -1,3 +1,4 @@
+import { previewEnabled } from '@/lib/preview';
 import 'server-only';
 import { redirect } from 'next/navigation';
 import { createAuthClient } from './supabase/server';
@@ -7,7 +8,7 @@ import { authConfigured } from './supabase/config';
 export type AuthUser = { userId: string; displayName: string; email: string };
 
 export async function getUser(): Promise<AuthUser | null> {
-  if (!authConfigured()) return null;
+  if (previewEnabled() || !authConfigured()) return null;
   const supabase = await createAuthClient();
   // A cookie's user object is untrusted. Supabase verifies this session with its Auth server.
   const { data: { user }, error } = await supabase.auth.getUser();

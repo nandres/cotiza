@@ -1,3 +1,4 @@
+import { previewEnabled } from '@/lib/preview';
 import { NextResponse } from 'next/server';
 import { createAuthClient } from '@/lib/supabase/server';
 import { AuthConfigurationError } from '@/lib/supabase/config';
@@ -8,6 +9,7 @@ const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosnif
 function json(data: unknown, status = 200) { return NextResponse.json(data, { status, headers }); }
 
 export async function POST(request: Request, context: { params: Promise<{ action: string }> }) {
+  if (previewEnabled()) return json({ error: 'El acceso está en pausa durante la vista previa.' }, 503);
   if (!sameOriginMutation(request)) return json({ error: 'Abre el formulario desde Cotiza para continuar.' }, 403);
   const { action } = await context.params;
   if (!['signin', 'signup', 'recover', 'reset', 'signout'].includes(action)) return json({ error: 'Esta acción no existe.' }, 404);

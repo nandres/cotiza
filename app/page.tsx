@@ -1,15 +1,17 @@
+import { previewEnabled } from '@/lib/preview';
 import { ArrowDown, ArrowUpRight, Check, Layers2 } from 'lucide-react';
 import QuoteStudio from '@/components/QuoteStudio';
 import Plans from '@/components/Plans';
 import Brand, { BrandSymbol, ProcessGlyph } from '@/components/Brand';
 
 export default function Home() {
+  const preview = previewEnabled();
   return <div className="landing">
     <div className="mineral-light" aria-hidden="true"><i/><i/><i/></div>
     <header className="site-header wrap">
       <Brand/>
       <nav aria-label="Navegación principal"><a href="#recorrido">El recorrido</a><a href="#planes">Planes</a></nav>
-      <a className="header-entry" href="/app">Mi espacio <ArrowUpRight size={17}/></a>
+      <a className="header-entry" href={preview ? "#ejemplo" : "/app"}>{preview ? "Ver ejemplo" : "Mi espacio"} <ArrowUpRight size={17}/></a>
     </header>
     <main>
       <section className="hero wrap" aria-labelledby="hero-title">
@@ -17,10 +19,10 @@ export default function Home() {
           <div className="hero-tag"><span/> EL ESTUDIO DE TU PRÓXIMO TRABAJO</div>
           <h1 id="hero-title">Tu oficio.<br/><span className="hero-signature">En claro.<svg viewBox="0 0 410 23" fill="none" aria-hidden="true"><path d="M5 16C105 3 253 2 405 10M305 16l58 2"/></svg></span></h1>
           <p>Lo haces bien. Preséntalo igual.<br/>Presupuestos con tu marca, tus precios<br className="desktop-break"/> y cada detalle en su lugar.</p>
-          <div className="hero-actions"><a className="button button-primary" href="/app">Crear mi primer presupuesto <ArrowUpRight size={18}/></a></div>
-          <div className="hero-note"><Check size={14}/> Empieza gratis <span/> Sin tarjeta de crédito</div>
+          <div className="hero-actions"><a className="button button-primary" href={preview ? "#ejemplo" : "/app"}>{preview ? "Explorar el ejemplo" : "Crear mi primer presupuesto"} <ArrowUpRight size={18}/></a></div>
+          <div className="hero-note">{preview ? "Vista previa. El acceso y el registro están en pausa." : <><Check size={14}/> Empieza gratis <span/> Sin tarjeta de crédito</>}</div>
         </div>
-        <div className="hero-object"><QuoteStudio/></div>
+        <div className="hero-object" id="ejemplo"><QuoteStudio/></div>
         <a className="hero-scroll" href="#recorrido"><span>DE LA IDEA AL ACUERDO</span><ArrowDown size={15}/></a>
         <div className="hero-edition" aria-hidden="true"><BrandSymbol/> <span>DISEÑADO PARA TU OFICIO</span></div>
       </section>
@@ -36,10 +38,10 @@ export default function Home() {
       </section>
       <section className="pricing-section wrap" id="planes" aria-labelledby="pricing-title">
         <div className="section-label"><span>02 / A TU MEDIDA</span><span className="fine-line"/></div>
-        <div className="pricing-intro"><h2 id="pricing-title">Pequeño precio.<br/><span>Buen comienzo.</span></h2><p>Empieza con lo que necesitas hoy.<br/>Más capacidad cuando tu trabajo la pida.</p></div>
-        <Plans/>
+        <div className="pricing-intro"><h2 id="pricing-title">Pequeño precio.<br/><span>Buen comienzo.</span></h2><p>{preview ? <>Planes orientativos.<br/>El registro y los cobros están en pausa.</> : <>Empieza con lo que necesitas hoy.<br/>Más capacidad cuando tu trabajo la pida.</>}</p></div>
+        <Plans preview={preview}/>
       </section>
-      <section className="closing wrap"><div><span className="eyebrow">EL PRÓXIMO PASO ES TUYO</span><h2>Que tu trabajo<br/>hable bien de ti.</h2></div><a className="closing-link" href="/app" aria-label="Abrir mi espacio en Cotiza"><ArrowUpRight size={37} strokeWidth={1.2}/><span>Abrir mi espacio</span></a></section>
+      <section className="closing wrap"><div><span className="eyebrow">EL PRÓXIMO PASO ES TUYO</span><h2>Que tu trabajo<br/>hable bien de ti.</h2></div><a className="closing-link" href={preview ? "#ejemplo" : "/app"} aria-label={preview ? "Volver al ejemplo interactivo" : "Abrir mi espacio en Cotiza"}><ArrowUpRight size={37} strokeWidth={1.2}/><span>{preview ? "Volver al ejemplo" : "Abrir mi espacio"}</span></a></section>
     </main>
     <footer className="site-footer wrap"><Brand/><p>Tu oficio. En claro.</p><span>© {new Date().getFullYear()} Cotiza</span></footer>
   </div>;

@@ -1,3 +1,4 @@
+import { previewEnabled } from '@/lib/preview';
 import { getUser } from '@/lib/auth';
 import { databaseConfigured, withDatabaseTransaction } from '@/lib/database';
 import { handleApi } from '@/lib/server';
@@ -15,6 +16,7 @@ function unavailable() {
   return Response.json({ error: 'Cotiza todavía está terminando su configuración. Intenta nuevamente en un momento.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
 }
 async function route(request: Request, context: Context) {
+  if (previewEnabled()) return Response.json({ error: 'Los presupuestos están en pausa durante la vista previa.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
   const { path } = await context.params;
   const publicRequest = path[0] === 'public' && path.length === 2;
   if (publicRequest && !/^[a-f0-9]{64}$/.test(path[1])) {
