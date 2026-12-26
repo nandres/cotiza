@@ -62,6 +62,10 @@
 .c-breadcrumb strong {color:#dce4d5;font-weight:400}
 .c-topbar-link {display:flex;align-items:center;gap:8px;font-size:11px;color:#a3b29f}
 .c-content {padding:43px 48px 22px;max-width:1580px;margin:0 auto;animation:c-view-enter .34s cubic-bezier(.2,.7,.3,1) both}
+.c-demo-bar {display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;margin:0 0 27px;padding:14px 17px;background:rgba(182,221,154,.06);border:1px solid rgba(196,226,168,.2);border-radius:13px}
+.c-demo-bar p {margin:0;color:#b9c9bc;font-size:13px;line-height:1.55;flex:1 1 355px}
+.c-demo-bar strong {font-weight:600;color:#d8eec7}
+.c-workspace .c-demo-bar button {font-size:13px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;min-height:32px}
 .c-page-heading {display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:35px}
 .c-page-heading .eyebrow {display:block;margin-bottom:10px;font-size:10px}
 .c-page-heading h1 {margin:0 0 12px;font-size:clamp(32px,3.4vw,47px);line-height:1.08;letter-spacing:-.055em;font-weight:450}

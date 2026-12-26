@@ -35,8 +35,8 @@ export default async function AuthPage({ mode = 'signin', next: suppliedNext, li
         {preview ? <>
           <div className="auth-card-top"><span>VISTA PREVIA</span><span aria-hidden="true">C /</span></div>
           <h1 id="auth-title">Explora<br/><span>Cotiza.</span></h1>
-          <p className="auth-description">El acceso, el registro y la recuperación de contraseñas están en pausa. Puedes probar el ejemplo sin ingresar tus datos.</p>
-          <a className="button button-primary" href="/#ejemplo">Ver ejemplo interactivo</a>
+          <p className="auth-description">El acceso, el registro y la recuperación de contraseñas están en pausa. Puedes probar Cotiza en este navegador con datos ficticios.</p>
+          <a className="button button-primary" href="/demo">Abrir la demo</a>
           <a className="auth-back" href="/#recorrido">Ver recorrido</a>
         </> : <>
           <div className="auth-card-top"><span>{current.label}</span><span aria-hidden="true">C /</span></div>

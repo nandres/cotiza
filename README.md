@@ -35,9 +35,11 @@ Los cobros están desactivados: todas las cuentas tienen 3 presupuestos nuevos p
 - Los datos están aislados por usuario. El servidor verifica la sesión con Supabase.
 - `npm run db:migrate` aplica `migrations/` en orden, registra el SHA256 de cada archivo y rechaza cambios en los que ya se aplicaron.
 
-## Vista previa
+## Demo sin registro
 
-Para mostrar el ejemplo interactivo y el recorrido sin Supabase, configurá `COTIZA_PREVIEW=1` en `.env.local` o en las variables del servidor en Vercel. Reiniciá el servidor local o hacé un nuevo despliegue. El inicio se genera al compilar. Los planes se muestran como referencia, se ocultan los formularios y quedan en pausa las sesiones, la API y los enlaces a presupuestos.
+Para mostrar la página de presentación y la [demo interactiva](https://cotiza-nine.vercel.app/demo) sin Supabase, configurá `COTIZA_PREVIEW=1` en `.env.local` o en las variables del servidor en Vercel. Reiniciá el servidor local o hacé un nuevo despliegue. El inicio se genera al compilar. Los planes se muestran como referencia, se ocultan los formularios de autenticación y quedan en pausa las sesiones, la API y los enlaces a presupuestos.
+
+En `/demo` se pueden registrar clientes y servicios ficticios, preparar presupuestos, imprimirlos o guardarlos en PDF y simular una aceptación. Los cambios se guardan únicamente en ese navegador, en la clave local `cotiza:demo:v1`. «Reiniciar demo» restaura los datos de muestra sin afectar otras claves. No se envían mensajes ni se crean enlaces públicos. Al quitar la variable, `/demo` devuelve 404.
 
 Para reactivar el servicio, verificá que Supabase y la base de datos estén disponibles, quitá la variable y volvé a compilar y desplegar. En desarrollo basta con reiniciar el servidor.
 
